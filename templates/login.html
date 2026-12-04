@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenAI — Access Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+
+    <div class="auth-shell">
+        <div class="auth-brand-side">
+            <div class="brand-mark">
+                <span class="zen-glyph"><i class="fa-solid fa-bolt"></i></span>
+                <span class="brand-wordmark">ZenAI</span>
+            </div>
+            <h1>Think sharper.<br>Build faster.</h1>
+            <p>Your personal workspace for clean code, structured answers, and persistent conversation threads.</p>
+            <div class="auth-perks">
+                <div class="perk-item"><i class="fa-solid fa-code"></i> Syntax-highlighted code blocks with 1-click copy</div>
+                <div class="perk-item"><i class="fa-solid fa-layer-group"></i> Saved chat history &amp; toggleable sidebar</div>
+                <div class="perk-item"><i class="fa-solid fa-shield-halved"></i> Private per-account sessions</div>
+            </div>
+        </div>
+
+        <div class="auth-form-side">
+            <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab active" data-mode="login">Sign In</button>
+                <button type="button" class="auth-tab" data-mode="register">Create Account</button>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="auth-alert {{ category }}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>{{ message }}</span>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}" class="auth-form" id="authForm">
+                <input type="hidden" name="action" id="authAction" value="login">
+
+                <div class="field-group">
+                    <label for="username">Username</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="username" name="username" required autocomplete="username" placeholder="Enter your username">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+                        <button type="button" class="toggle-pass-btn" id="togglePass" aria-label="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit-btn" id="authSubmitBtn">
+                    <span>Continue to ZenAI</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.auth-tab');
+        const actionInput = document.getElementById('authAction');
+        const submitLabel = document.querySelector('#authSubmitBtn span');
+        const passInput = document.getElementById('password');
+        const togglePass = document.getElementById('togglePass');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const mode = tab.dataset.mode;
+                actionInput.value = mode;
+                submitLabel.textContent = mode === 'login' ? 'Continue to ZenAI' : 'Create ZenAI Account';
+                passInput.setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+            });
+        });
+
+        togglePass.addEventListener('click', () => {
+            const isPassword = passInput.type === 'password';
+            passInput.type = isPassword ? 'text' : 'password';
+            togglePass.innerHTML = isPassword
+                ? '<i class="fa-regular fa-eye-slash"></i>'
+                : '<i class="fa-regular fa-eye"></i>';
+        });
+    </script>
+</body>
+</html>

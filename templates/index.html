@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-lockup">
+                    <span class="zen-glyph sm"><i class="fa-solid fa-bolt"></i></span>
+                    <span class="brand-wordmark">ZenAI</span>
+                </div>
+                <button type="button" class="icon-btn" id="sidebar-close-btn" title="Hide History">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
+            </div>
+
+            <button type="button" class="new-chat-btn" id="new-chat-btn">
+                <i class="fa-solid fa-plus"></i>
+                <span>New Thread</span>
+            </button>
+
+            <div class="sidebar-section-label">Chat History</div>
+            <div class="chat-history-list" id="chat-history-list"></div>
+
+            <div class="sidebar-footer">
+                <div class="user-pill">
+                    <div class="user-avatar">{{ username[0]|upper }}</div>
+                    <span class="user-name">{{ username }}</span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="icon-btn" title="Sign Out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="icon-btn" id="sidebar-toggle" title="Toggle History Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <span class="workspace-title">ZenAI</span>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section class="chat-stream" id="chat-messages">
+                <div class="empty-state" id="welcome-screen">
+                    <div class="empty-badge"><i class="fa-solid fa-bolt"></i> ZenAI Workspace</div>
+                    <h1>What are we building, <span class="accent-gradient">{{ username }}</span>?</h1>
+                    <p>Attach images, PDFs, code, or text files—or ask anything to get started.</p>
+                </div>
+            </section>
+
+            <footer class="composer-wrap">
+                <div class="attachments-bar" id="attachments-bar"></div>
+                <div class="composer-box">
+                    <input
+                        type="file"
+                        id="file-input"
+                        multiple
+                        accept="image/*,.pdf,.txt,.csv,.py,.js,.ts,.html,.css,.json,.md,.c,.cpp,.java,.sql"
+                        hidden
+                    >
+                    <button type="button" class="icon-btn attach-btn" id="attach-btn" title="Attach files or images">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <textarea
+                        id="user-input"
+                        rows="1"
+                        placeholder="Ask ZenAI......"
+                    ></textarea>
+                    <button type="button" class="send-btn" id="send-btn" title="Send message">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </div>
+                <div class="composer-hint"><strong>ZenAI</strong> can make mistakes. <strong>Make sure to verify important information.</strong></div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.9/dist/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
