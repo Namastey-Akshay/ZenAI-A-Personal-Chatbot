@@ -1,6 +1,6 @@
 🤖 Personal-AI-Chatbot-using-Generative-AI
 
-A beautiful, modern AI chatbot web app powered by Gemini 2.5 Flash (Google Generative AI API) and built with Flask. Features live chat, step-by-step answers, easy color customization, and a clean user interface.
+A beautiful, modern AI chatbot web app powered by Gemini 3.5 Flash Lite (Google Generative AI API) and built with Flask. Features live chat, step-by-step answers, easy color customization, and a clean user interface.
 
 ✨ Features
 
@@ -23,7 +23,8 @@ Modern UX: Mobile-friendly, animated, and accessible
 your-chatbot-project/
 ├── app.py                # Flask backend (Python)
 ├── templates/
-│   └── index.html        # Main chat UI page
+│   └── index.html # Main chat UI page
+|   └── login.html # Login UI page
 ├── static/
 │   ├── style.css         # All custom and responsive CSS
 │   └── script.js         # Frontend logic, fetches bot answers, formats replies
